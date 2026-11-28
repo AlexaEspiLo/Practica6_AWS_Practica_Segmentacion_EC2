@@ -1,0 +1,1 @@
+# Pr-ctica6_AWS_Practica_Segmentacion_EC2
