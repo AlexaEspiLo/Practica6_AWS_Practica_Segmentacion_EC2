@@ -1,0 +1,5 @@
+Entre los valores evaluados (K de 2 a 5), seleccioné K = 4 porque obtuvo el mayor coeficiente de Silueta (0.6863). El índice Davies-Bouldin también favoreció esa elección al alcanzar su valor más bajo (0.4625). Ambas métricas indican que, entre las opciones probadas, cuatro clusters ofrecieron la mejor combinación de cohesión interna y separación entre grupos. Calinski-Harabasz también obtuvo su valor más alto con K = 4 (4846.2292).
+
+Al reducir las seis variables estandarizadas a dos componentes, PCA conservó el 87.63 % de la varianza. Esos dos componentes permiten representar a los clientes en un gráfico bidimensional.
+
+En producción, una API REST podría cargar los tres archivos .pkl al iniciar, desde disco o desde un bucket privado de AWS S3. Para cada cliente, la API recibiría las seis variables en el orden usado durante el entrenamiento y las estandarizaría con scaler_clientes.pkl. Luego, modelo_kmeans_clientes.pkl asignaría el cluster usando esas seis variables estandarizadas. Si se requiere una visualización, pca_clientes.pkl transformaría los mismos datos estandarizados en dos coordenadas.
